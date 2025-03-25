@@ -1,0 +1,16 @@
+{
+  "servers": {
+    "firecrawl": {
+      "transport": "sse",
+      "url": "GET YOUR OWN URL AT https://mcp.composio.dev/firecrawl"
+    },
+    "gotohuman": {
+      "transport": "stdio",
+      "command": "node",
+      "args": ["<absolute-path>\\gth-mcp-server\\build\\index.js"],
+      "env": {
+        "GOTOHUMAN_API_KEY": "${GOTOHUMAN_API_KEY}"
+      }
+    }
+  }
+}

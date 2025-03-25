@@ -1,0 +1,29 @@
+{
+  "name": "langgraph-js-mcp",
+  "version": "0.1.0",
+  "description": "AI agent example built with LangGraph using MCP to use gotoHuman for approvals",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "debug": "@powershell -Command $env:DEBUG='@langchain/mcp-adapters:*';tsx watch src/index.ts"
+  },
+  "repository": "github:gotohuman/langgraph-js-mcp",
+  "author": "gotohuman",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.13.13",
+    "debug": "^4.4.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.43",
+    "@langchain/langgraph": "^0.2.57",
+    "@langchain/mcp-adapters": "^0.3.4",
+    "@langchain/openai": "^0.4.9",
+    "dotenv": "^16.4.7"
+  }
+}
