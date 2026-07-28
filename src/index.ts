@@ -1,3 +1,4 @@
+import { shutdownAgentPondTracing } from './instrumentation.js';
 import { MultiServerMCPClient } from '@langchain/mcp-adapters';
 import { ChatOpenAI } from '@langchain/openai';
 import { createReactAgent } from '@langchain/langgraph/prebuilt';
@@ -32,10 +33,13 @@ Do some research for my newsletter:
 - Let me review it in gotoHuman
 `
 
-// Run the agent
-const agentResponse = await agent.invoke({
-  messages: [{ role: 'user', content: prompt }],
-});
-console.log(agentResponse);
-
-await client.close();
+try {
+  // Run the agent
+  const agentResponse = await agent.invoke({
+    messages: [{ role: 'user', content: prompt }],
+  });
+  console.log(agentResponse);
+} finally {
+  await client.close();
+  await shutdownAgentPondTracing();
+}

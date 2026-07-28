@@ -24,3 +24,31 @@ npm install
 ```
 npm run dev
 ```
+
+### AgentPond tracing
+
+The example supports opt-in
+[AgentPond](https://github.com/marcusschiesser/agentpond) tracing. It exports
+LangChain and LangGraph OpenInference spans directly to storage you own and
+stays inactive when no Files SDK environment is loaded.
+
+```bash
+npx agentpond init
+npx agentpond env init local \
+  --provider fs \
+  --root "$PWD/.agentpond/envs/local/objects"
+npx agentpond env use local
+
+eval "$(npx agentpond env get local)"
+npm run dev
+
+npx agentpond sync
+npx agentpond traces list --limit 10
+```
+
+Use the local `fs` provider only for development. Configure a persistent
+provider from the
+[Files SDK provider catalog](https://files-sdk.dev/docs/providers) for a
+deployed trusted Node.js process. OpenInference records model and tool inputs
+and outputs, so review their sensitivity before enabling tracing in
+production.
